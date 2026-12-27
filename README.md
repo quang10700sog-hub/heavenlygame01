@@ -1,4 +1,4 @@
-# S_Play — Nền tảng Quiz tương tác (Kahoot + Wayground)
+# S_Play — Nền tảng Quiz tương tác
 
 **S_Play** là nền tảng học tập và đố vui tương tác hỗ trợ:
 - **Chế độ chơi trực tiếp theo phòng & mã PIN (Live Realtime)** phong cách Kahoot.
