@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <defs>
+    <radialGradient id="space" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="#1e1b4b"/>
+      <stop offset="55%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </radialGradient>
+    <radialGradient id="saturnBody" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#fef3c7"/>
+      <stop offset="45%" stop-color="#f59e0b"/>
+      <stop offset="85%" stop-color="#b45309"/>
+      <stop offset="100%" stop-color="#78350f"/>
+    </radialGradient>
+    <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#fde68a" stop-opacity="0.25"/>
+      <stop offset="25%" stop-color="#fcd34d" stop-opacity="0.9"/>
+      <stop offset="50%" stop-color="#fbbf24" stop-opacity="0.65"/>
+      <stop offset="75%" stop-color="#fde68a" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.25"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#space)"/>
+  <!-- Nebula glow -->
+  <ellipse cx="220" cy="140" rx="220" ry="90" fill="#6366f1" opacity="0.16"/>
+  <ellipse cx="620" cy="360" rx="200" ry="85" fill="#ec4899" opacity="0.14"/>
+  <!-- Stars -->
+  <g fill="#ffffff">
+    <circle cx="80" cy="70" r="2.2" opacity="0.9"/>
+    <circle cx="155" cy="145" r="1.5" opacity="0.7"/>
+    <circle cx="240" cy="60" r="2.5" opacity="0.85"/>
+    <circle cx="340" cy="95" r="1.5" opacity="0.6"/>
+    <circle cx="520" cy="65" r="2.2" opacity="0.9"/>
+    <circle cx="670" cy="110" r="3" opacity="0.9"/>
+    <circle cx="730" cy="210" r="1.8" opacity="0.75"/>
+    <circle cx="110" cy="390" r="2.5" opacity="0.85"/>
+    <circle cx="265" cy="430" r="1.8" opacity="0.7"/>
+    <circle cx="630" cy="425" r="2.2" opacity="0.85"/>
+    <circle cx="720" cy="380" r="1.5" opacity="0.65"/>
+  </g>
+  <!-- Distant moon -->
+  <circle cx="645" cy="130" r="22" fill="#cbd5e1"/>
+  <circle cx="639" cy="124" r="5" fill="#94a3b8"/>
+  <circle cx="653" cy="138" r="3.5" fill="#94a3b8"/>
+  <!-- Back half of Saturn rings -->
+  <g transform="rotate(-18 400 255)">
+    <ellipse cx="400" cy="255" rx="275" ry="62" fill="none" stroke="url(#ringGrad)" stroke-width="26"/>
+    <ellipse cx="400" cy="255" rx="235" ry="50" fill="none" stroke="#fef3c7" stroke-width="6" opacity="0.55"/>
+  </g>
+  <!-- Saturn Planet Sphere -->
+  <circle cx="400" cy="255" r="118" fill="url(#saturnBody)"/>
+  <!-- Atmospheric bands -->
+  <g opacity="0.32" transform="rotate(-18 400 255)">
+    <ellipse cx="400" cy="215" rx="108" ry="16" fill="#fef3c7"/>
+    <ellipse cx="400" cy="252" rx="117" ry="14" fill="#92400e"/>
+    <ellipse cx="400" cy="285" rx="106" ry="15" fill="#fde68a"/>
+  </g>
+  <!-- Front half of Saturn rings -->
+  <g transform="rotate(-18 400 255)">
+    <path d="M 125 255 A 275 62 0 0 0 675 255" fill="none" stroke="url(#ringGrad)" stroke-width="26"/>
+    <path d="M 165 255 A 235 50 0 0 0 635 255" fill="none" stroke="#fef3c7" stroke-width="6" opacity="0.7"/>
+  </g>
+  <!-- Small ice moon -->
+  <circle cx="170" cy="340" r="14" fill="#93c5fd"/>
+</svg>

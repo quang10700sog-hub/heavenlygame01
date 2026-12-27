@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e1b4b"/>
+      <stop offset="45%" stop-color="#7c3aed"/>
+      <stop offset="78%" stop-color="#f97316"/>
+      <stop offset="100%" stop-color="#fde047"/>
+    </linearGradient>
+    <linearGradient id="tower" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1f2937"/>
+      <stop offset="50%" stop-color="#374151"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#sky)"/>
+  <!-- Sun -->
+  <circle cx="585" cy="315" r="78" fill="#fef08a" opacity="0.92"/>
+  <circle cx="585" cy="315" r="105" fill="#fde047" opacity="0.22"/>
+  <!-- Stars -->
+  <circle cx="120" cy="70" r="3" fill="#fff" opacity="0.8"/>
+  <circle cx="240" cy="45" r="2.5" fill="#fff" opacity="0.7"/>
+  <circle cx="670" cy="65" r="3" fill="#fff" opacity="0.8"/>
+  <circle cx="520" cy="95" r="2" fill="#fff" opacity="0.6"/>
+  <circle cx="170" cy="140" r="2" fill="#fff" opacity="0.6"/>
+  <!-- Soft clouds -->
+  <ellipse cx="180" cy="235" rx="95" ry="20" fill="#fed7aa" opacity="0.35"/>
+  <ellipse cx="640" cy="210" rx="110" ry="22" fill="#fed7aa" opacity="0.3"/>
+  <!-- Paris skyline silhouettes -->
+  <path d="M0 435 L0 390 L65 390 L65 375 L125 375 L125 405 L195 405 L195 385 L260 385 L260 435 Z" fill="#1e1b4b" opacity="0.88"/>
+  <path d="M540 435 L540 388 L610 388 L610 368 L670 368 L670 395 L740 395 L740 378 L800 378 L800 435 Z" fill="#1e1b4b" opacity="0.88"/>
+  <!-- Eiffel Tower -->
+  <g fill="url(#tower)">
+    <!-- Antenna & Tip -->
+    <rect x="396" y="42" width="8" height="36" rx="3"/>
+    <polygon points="392,78 408,78 416,185 384,185"/>
+    <!-- Top observation deck -->
+    <rect x="378" y="182" width="44" height="12" rx="3"/>
+    <!-- Middle section -->
+    <polygon points="384,194 416,194 446,292 354,292"/>
+    <!-- Second deck -->
+    <rect x="342" y="288" width="116" height="16" rx="4"/>
+    <!-- Lower section -->
+    <polygon points="354,304 446,304 495,435 305,435"/>
+    <!-- First deck -->
+    <rect x="322" y="346" width="156" height="15" rx="4"/>
+  </g>
+  <!-- Arch cut-out under Eiffel Tower -->
+  <path d="M352 435 A48 54 0 0 1 448 435 Z" fill="#fb923c"/>
+  <!-- Lattice highlights -->
+  <g stroke="#fbbf24" stroke-width="2" opacity="0.45" fill="none">
+    <line x1="391" y1="120" x2="409" y2="120"/>
+    <line x1="388" y1="150" x2="412" y2="150"/>
+    <line x1="372" y1="230" x2="428" y2="230"/>
+    <line x1="362" y1="262" x2="438" y2="262"/>
+    <line x1="342" y1="326" x2="458" y2="326"/>
+    <line x1="396" y1="194" x2="365" y2="288"/>
+    <line x1="404" y1="194" x2="435" y2="288"/>
+  </g>
+  <!-- Ground & Seine reflection -->
+  <rect x="0" y="435" width="800" height="65" fill="#0f172a"/>
+  <ellipse cx="585" cy="465" rx="70" ry="8" fill="#fde047" opacity="0.4"/>
+  <ellipse cx="400" cy="472" rx="95" ry="6" fill="#fb923c" opacity="0.3"/>
+</svg>

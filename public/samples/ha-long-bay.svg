@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <defs>
+    <linearGradient id="halongSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="55%" stop-color="#bae6fd"/>
+      <stop offset="100%" stop-color="#fef3c7"/>
+    </linearGradient>
+    <linearGradient id="halongSea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0d9488"/>
+      <stop offset="50%" stop-color="#0f766e"/>
+      <stop offset="100%" stop-color="#115e59"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="310" fill="url(#halongSky)"/>
+  <!-- Sun -->
+  <circle cx="640" cy="115" r="46" fill="#fef08a"/>
+  <!-- Clouds -->
+  <g fill="#ffffff" opacity="0.82">
+    <ellipse cx="170" cy="95" rx="68" ry="22"/>
+    <ellipse cx="215" cy="90" rx="45" ry="18"/>
+    <ellipse cx="470" cy="78" rx="62" ry="18"/>
+  </g>
+  <!-- Far limestone karsts -->
+  <path d="M35 310 Q75 180 125 220 Q160 155 210 310 Z" fill="#5eead4" opacity="0.55"/>
+  <path d="M475 310 Q520 195 560 225 Q615 170 670 310 Z" fill="#5eead4" opacity="0.5"/>
+  <!-- Mid limestone karsts (iconic Ha Long silhouettes) -->
+  <path d="M120 315 Q145 145 205 165 Q250 115 295 215 Q315 265 325 315 Z" fill="#115e59"/>
+  <path d="M150 170 Q200 135 255 150 Q275 185 245 210 Q180 205 150 170 Z" fill="#15803d"/>
+  <!-- Fighting Cocks islet (Hon Trong Mai) style -->
+  <path d="M510 320 L545 210 Q568 185 590 218 L608 265 L590 320 Z" fill="#134e4a"/>
+  <path d="M615 320 L602 260 L635 205 Q662 185 685 225 L712 320 Z" fill="#0f766e"/>
+  <path d="M542 212 Q568 188 590 215 Q572 225 542 212 Z" fill="#16a34a"/>
+  <path d="M632 208 Q660 185 685 220 Q658 228 632 208 Z" fill="#16a34a"/>
+  <!-- Emerald Bay Water -->
+  <rect x="0" y="310" width="800" height="190" fill="url(#halongSea)"/>
+  <!-- Water shimmer -->
+  <g stroke="#5eead4" stroke-width="3" stroke-linecap="round" opacity="0.45">
+    <line x1="70" y1="345" x2="180" y2="345"/>
+    <line x1="560" y1="360" x2="710" y2="360"/>
+    <line x1="120" y1="430" x2="260" y2="430"/>
+    <line x1="490" y1="450" x2="640" y2="450"/>
+  </g>
+  <!-- Traditional Vietnamese Junk Boat -->
+  <g transform="translate(335, 295)">
+    <!-- Hull -->
+    <path d="M10 82 L150 82 L132 108 L26 108 Z" fill="#7c2d12"/>
+    <path d="M18 82 L144 82 L140 90 L22 90 Z" fill="#b45309"/>
+    <!-- Cabin -->
+    <rect x="48" y="64" width="60" height="18" rx="3" fill="#9a3412"/>
+    <!-- Masts -->
+    <rect x="52" y="10" width="4" height="72" fill="#451a03"/>
+    <rect x="102" y="0" width="4.5" height="82" fill="#451a03"/>
+    <!-- Red/amber sails -->
+    <path d="M56 14 Q95 26 92 66 L56 66 Z" fill="#dc2626"/>
+    <path d="M106 4 Q158 22 150 74 L106 74 Z" fill="#ea580c"/>
+    <line x1="56" y1="34" x2="90" y2="38" stroke="#7c2d12" stroke-width="2"/>
+    <line x1="56" y1="50" x2="92" y2="54" stroke="#7c2d12" stroke-width="2"/>
+    <line x1="106" y1="28" x2="148" y2="34" stroke="#7c2d12" stroke-width="2"/>
+    <line x1="106" y1="50" x2="152" y2="56" stroke="#7c2d12" stroke-width="2"/>
+  </g>
+</svg>
