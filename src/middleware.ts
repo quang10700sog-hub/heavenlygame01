@@ -3,6 +3,15 @@ import { NextResponse, type NextRequest } from "next/server";
 import { getSupabasePublicEnv } from "@/lib/supabase/env";
 
 export async function middleware(request: NextRequest) {
+  const pathname = request.nextUrl.pathname;
+  const isProtected =
+    pathname.startsWith("/dashboard") || pathname.startsWith("/host");
+
+  // Fast path: skip Supabase Auth network round-trip on public/player/API routes
+  if (!isProtected) {
+    return NextResponse.next({ request });
+  }
+
   const { url, publishableKey, isConfigured } = getSupabasePublicEnv();
   if (!isConfigured) {
     return NextResponse.next({ request });
@@ -27,16 +36,11 @@ export async function middleware(request: NextRequest) {
     },
   });
 
-  // Refresh session if expired
   const {
     data: { user },
   } = await supabase.auth.getUser();
 
-  const pathname = request.nextUrl.pathname;
-  const isProtected =
-    pathname.startsWith("/dashboard") || pathname.startsWith("/host");
-
-  if (isProtected && !user) {
+  if (!user) {
     const loginUrl = request.nextUrl.clone();
     loginUrl.pathname = "/auth/login";
     loginUrl.searchParams.set("next", pathname);
@@ -47,7 +51,5 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: [
-    "/((?!_next/static|_next/image|favicon.ico|samples/|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
-  ],
+  matcher: ["/dashboard/:path*", "/host/:path*"],
 };

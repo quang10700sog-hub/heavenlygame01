@@ -73,19 +73,29 @@ export function JoinCard({
     >
       {!lockPin ? (
         <div>
-          <label className="mb-1.5 block text-xs font-extrabold tracking-wide text-slate-500 uppercase">
+          <label
+            htmlFor="join-pin"
+            className="mb-1.5 block text-xs font-extrabold tracking-wide text-slate-500 uppercase"
+          >
             Mã PIN phòng chơi
           </label>
           <div className="relative">
             <Hash className="pointer-events-none absolute top-1/2 left-4 h-5 w-5 -translate-y-1/2 text-violet-500" />
             <input
+              id="join-pin"
+              name="pin"
               type="text"
               inputMode="numeric"
+              autoComplete="off"
               maxLength={6}
               value={pin}
               onChange={(e) => setPin(e.target.value.replace(/\D/g, "").slice(0, 6))}
-              placeholder="Nhập 6 chữ số (VD: 482910)"
-              className="w-full rounded-2xl border-2 border-slate-200 bg-slate-50 py-3.5 pr-4 pl-11 text-center font-mono text-2xl font-black tracking-[0.25em] text-slate-900 outline-none transition focus:border-violet-600 focus:bg-white"
+              placeholder="Nhập mã PIN 6 số"
+              className={`w-full rounded-2xl border-2 border-slate-200 bg-slate-50 py-3.5 pr-4 pl-11 text-center font-mono font-black text-slate-900 outline-none transition focus:border-violet-600 focus:bg-white ${
+                pin.length > 0
+                  ? "text-2xl tracking-[0.25em]"
+                  : "text-base tracking-normal font-sans font-semibold"
+              }`}
             />
           </div>
         </div>
@@ -101,11 +111,17 @@ export function JoinCard({
       )}
 
       <div>
-        <label className="mb-1.5 block text-xs font-extrabold tracking-wide text-slate-500 uppercase">
+        <label
+          htmlFor="join-nickname"
+          className="mb-1.5 block text-xs font-extrabold tracking-wide text-slate-500 uppercase"
+        >
           Biệt danh của bạn
         </label>
         <input
+          id="join-nickname"
+          name="nickname"
           type="text"
+          autoComplete="nickname"
           maxLength={24}
           value={nickname}
           onChange={(e) => setNickname(e.target.value)}

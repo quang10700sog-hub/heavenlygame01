@@ -27,22 +27,46 @@ export default async function DashboardPage() {
 
   const admin = createAdminSupabaseClient();
 
-  const [profileRes, companySettings] = await Promise.all([
+  // Single parallel batch eliminates sequential DB waterfalls for fast login -> dashboard
+  const [
+    profileRes,
+    companySettings,
+    quizzesRes,
+    sessionsRes,
+    profilesListRes,
+  ] = await Promise.all([
     supabase
       .from("profiles")
       .select("display_name, role, status, department")
       .eq("id", user.id)
       .maybeSingle(),
     getCompanySettings(),
+    supabase
+      .from("quizzes")
+      .select(
+        "id, host_id, title, description, cover_image_url, is_public, department, visibility, updated_at, questions(id)"
+      )
+      .order("updated_at", { ascending: false }),
+    supabase
+      .from("game_sessions")
+      .select(
+        "id, pin, mode, status, created_at, quizzes(title), session_players(id)"
+      )
+      .eq("host_id", user.id)
+      .order("created_at", { ascending: false })
+      .limit(12),
+    admin
+      ? admin.from("profiles").select("id, display_name, status")
+      : Promise.resolve({ data: [] }),
   ]);
 
   const profile = profileRes.data;
   const displayName =
     profile?.display_name || user.email?.split("@")[0] || "Host";
-  const status = (profile?.status as "pending" | "approved" | "rejected") || "approved";
+  const status =
+    (profile?.status as "pending" | "approved" | "rejected") || "approved";
   const role = (profile?.role as "admin" | "creator") || "creator";
 
-  // Gate unapproved accounts cleanly
   if (status === "pending" || status === "rejected") {
     return (
       <PendingApprovalCard
@@ -53,38 +77,19 @@ export default async function DashboardPage() {
     );
   }
 
-  const [quizzesRes, sessionsRes, pendingCountRes, creatorsRes] =
-    await Promise.all([
-      supabase
-        .from("quizzes")
-        .select(
-          "id, host_id, title, description, cover_image_url, is_public, department, visibility, updated_at, questions(id)"
-        )
-        .order("updated_at", { ascending: false }),
-      supabase
-        .from("game_sessions")
-        .select(
-          "id, pin, mode, status, created_at, quizzes(title), session_players(id)"
-        )
-        .eq("host_id", user.id)
-        .order("created_at", { ascending: false })
-        .limit(12),
-      role === "admin" && admin
-        ? admin
-            .from("profiles")
-            .select("id", { count: "exact", head: true })
-            .eq("status", "pending")
-        : Promise.resolve({ count: 0 }),
-      admin
-        ? admin.from("profiles").select("id, display_name")
-        : Promise.resolve({ data: [] }),
-    ]);
+  const allProfiles = (profilesListRes.data ?? []) as Array<{
+    id: string;
+    display_name: string;
+    status: string;
+  }>;
+
+  const pendingUsersCount =
+    role === "admin"
+      ? allProfiles.filter((p) => p.status === "pending").length
+      : 0;
 
   const creatorNameMap = new Map<string, string>(
-    (creatorsRes.data ?? []).map((c: { id: string; display_name: string }) => [
-      c.id,
-      c.display_name || "Đồng nghiệp",
-    ])
+    allProfiles.map((c) => [c.id, c.display_name || "Đồng nghiệp"])
   );
 
   const quizzes = (quizzesRes.data ?? []).map((q) => ({
@@ -127,7 +132,7 @@ export default async function DashboardPage() {
       displayName={displayName}
       email={user.email ?? ""}
       role={role}
-      pendingUsersCount={pendingCountRes.count ?? 0}
+      pendingUsersCount={pendingUsersCount}
       companySettings={companySettings}
       initialQuizzes={quizzes}
       initialSessions={sessions}

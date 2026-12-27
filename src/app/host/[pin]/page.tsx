@@ -77,6 +77,7 @@ export default function HostLivePage() {
     null
   );
   const autoRevealedRef = useRef<string | null>(null);
+  const clockOffsetRef = useRef<number>(0);
 
   useEffect(() => {
     setJoinUrl(`${window.location.origin}/play/${pin}`);
@@ -103,6 +104,7 @@ export default function HostLivePage() {
       type: "broadcast",
       event: "room_sync",
       payload: {
+        serverNow: fresh.serverNow || new Date(Date.now() - clockOffsetRef.current).toISOString(),
         status: fresh.session.status,
         currentQuestionIndex: fresh.session.currentQuestionIndex,
         totalQuestions: fresh.session.totalQuestions,
@@ -135,6 +137,9 @@ export default function HostLivePage() {
       if (!res.ok) {
         setError(json.error || "Không thể tải trạng thái phòng.");
         return null;
+      }
+      if (json.serverNow) {
+        clockOffsetRef.current = Date.now() - new Date(json.serverNow).getTime();
       }
       setData(json);
       setError(null);
@@ -170,8 +175,7 @@ export default function HostLivePage() {
     [pin, fetchHostState, broadcastRoomSync]
   );
 
-  // Connect Host Realtime channel + lightweight single-Host 1.8s poll for joins/answer counts
-  // (Players do NOT spam broadcast on answer submit, preventing Free/Pro rate-limit bursts!)
+  // Connect Host Realtime channel once on mount
   useEffect(() => {
     if (!isConfigured) return;
     fetchHostState();
@@ -183,12 +187,7 @@ export default function HostLivePage() {
 
     channelRef.current = channel;
 
-    const poll = window.setInterval(() => {
-      fetchHostState();
-    }, 1800);
-
     return () => {
-      window.clearInterval(poll);
       supabase.removeChannel(channel);
       channelRef.current = null;
     };
@@ -196,6 +195,18 @@ export default function HostLivePage() {
 
   const status = data?.session.status;
   const currentQIndex = data?.session.currentQuestionIndex ?? 0;
+
+  // Poll Host state ONLY while waiting for joins (lobby) or live answers (question_active)
+  useEffect(() => {
+    if (!isConfigured) return;
+    if (status !== "lobby" && status !== "question_active") return;
+
+    const poll = window.setInterval(() => {
+      fetchHostState();
+    }, 2500);
+
+    return () => window.clearInterval(poll);
+  }, [isConfigured, status, fetchHostState]);
 
   useEffect(() => {
     if (status !== "question_intro") return;
@@ -237,8 +248,13 @@ export default function HostLivePage() {
     const limitMs = activeQuestion.time_limit * 1000;
     const roundKey = `${activeQuestion.id}-${startedAt}`;
 
+    const computeElapsed = () =>
+      Math.max(0, Date.now() - clockOffsetRef.current - startMs);
+
+    setElapsedMs(computeElapsed());
+
     const interval = window.setInterval(() => {
-      const elapsed = Math.max(0, Date.now() - startMs);
+      const elapsed = computeElapsed();
       setElapsedMs(elapsed);
 
       if (elapsed >= limitMs && autoRevealedRef.current !== roundKey) {
@@ -368,12 +384,12 @@ export default function HostLivePage() {
               defaultTheme={company?.default_bgm_theme}
             />
             <SoundToggle />
-            <Link
+            <a
               href="/dashboard"
               className="rounded-full border border-white/20 px-3 py-1.5 text-xs font-bold text-indigo-100 hover:bg-white/10"
             >
               Thoát
-            </Link>
+            </a>
           </div>
         </div>
       </header>
@@ -638,12 +654,12 @@ export default function HostLivePage() {
                 <BarChart3 className="h-4 w-4" />
                 Xem &amp; Xuất báo cáo Excel
               </Link>
-              <Link
+              <a
                 href="/dashboard"
                 className="inline-flex items-center gap-2 rounded-2xl border border-white/25 bg-white/10 px-6 py-3.5 text-sm font-bold text-white hover:bg-white/20"
               >
                 Về Host Studio
-              </Link>
+              </a>
             </div>
           </div>
         ) : null}

@@ -2,14 +2,12 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { ArrowRight, Lock, Mail, Sparkles } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { getSupabasePublicEnv } from "@/lib/supabase/env";
 import { SupabaseSetupBanner } from "@/components/ui/SupabaseSetupBanner";
 
 export default function LoginPage() {
-  const router = useRouter();
   const isConfigured = getSupabasePublicEnv().isConfigured;
 
   const [email, setEmail] = useState("");
@@ -36,8 +34,7 @@ export default function LoginPage() {
         password,
       });
       if (authErr) throw authErr;
-      router.push("/dashboard");
-      router.refresh();
+      window.location.assign("/dashboard");
     } catch (err) {
       setError(
         err instanceof Error ? err.message : "Đăng nhập không thành công."
@@ -67,13 +64,19 @@ export default function LoginPage() {
 
         <form onSubmit={handleSubmit} className="mt-6 space-y-4">
           <div>
-            <label className="mb-1.5 block text-xs font-bold text-slate-600 uppercase">
+            <label
+              htmlFor="login-email"
+              className="mb-1.5 block text-xs font-bold text-slate-600 uppercase"
+            >
               Email
             </label>
             <div className="relative">
               <Mail className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400" />
               <input
+                id="login-email"
+                name="email"
                 type="email"
+                autoComplete="email"
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
@@ -84,13 +87,19 @@ export default function LoginPage() {
           </div>
 
           <div>
-            <label className="mb-1.5 block text-xs font-bold text-slate-600 uppercase">
+            <label
+              htmlFor="login-password"
+              className="mb-1.5 block text-xs font-bold text-slate-600 uppercase"
+            >
               Mật khẩu
             </label>
             <div className="relative">
               <Lock className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400" />
               <input
+                id="login-password"
+                name="password"
                 type="password"
+                autoComplete="current-password"
                 required
                 minLength={6}
                 value={password}

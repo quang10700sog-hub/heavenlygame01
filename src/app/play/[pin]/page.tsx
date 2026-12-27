@@ -62,6 +62,7 @@ interface PlayerStateResponse {
 }
 
 interface RoomSyncBroadcast {
+  serverNow?: string;
   status: SessionStatus;
   currentQuestionIndex: number;
   totalQuestions: number;
@@ -87,6 +88,7 @@ export default function PlayLivePage() {
 
   const playedRevealSoundRef = useRef<string | null>(null);
   const jitterTimeoutRef = useRef<number | null>(null);
+  const clockOffsetRef = useRef<number>(0);
 
   const fetchState = useCallback(async () => {
     try {
@@ -99,6 +101,9 @@ export default function PlayLivePage() {
       if (json.session?.mode === "async") {
         router.replace(`/solo/${pin}`);
         return;
+      }
+      if (json.serverNow) {
+        clockOffsetRef.current = Date.now() - new Date(json.serverNow).getTime();
       }
       setState(json);
       setError(null);
@@ -122,6 +127,10 @@ export default function PlayLivePage() {
       .on("broadcast", { event: "room_sync" }, ({ payload }) => {
         const sync = payload as RoomSyncBroadcast;
         if (!sync) return;
+        if (sync.serverNow) {
+          clockOffsetRef.current =
+            Date.now() - new Date(sync.serverNow).getTime();
+        }
 
         setState((prev) => {
           if (!prev || !prev.joined) return prev;
@@ -191,8 +200,11 @@ export default function PlayLivePage() {
       return;
     }
     const startMs = new Date(startedAt).getTime();
+    const computeElapsed = () =>
+      Math.max(0, Date.now() - clockOffsetRef.current - startMs);
+    setElapsedMs(computeElapsed());
     const timer = window.setInterval(() => {
-      setElapsedMs(Math.max(0, Date.now() - startMs));
+      setElapsedMs(computeElapsed());
     }, 100);
     return () => window.clearInterval(timer);
   }, [status, startedAt]);
